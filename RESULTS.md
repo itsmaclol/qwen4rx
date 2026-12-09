@@ -107,3 +107,10 @@ this is good evidence the stall does not affect this build, not proof. The fallb
 |---|---|---|
 | ~3.4K tokens | 541-660 tok/s | 107-145 tok/s |
 | ~13.3K tokens | 550-649 tok/s | 108-139 tok/s |
+
+## Linux
+
+`scripts/build-linux.sh` builds the same engine (q4_lite, gfx1201, TheRock ROCm 7.10 wheels) on Ubuntu 26.04 under
+WSL2: all 157 build steps pass and `strata --version` reports 0.1.78. Two fixes were needed: `HIP_PLATFORM=amd` for
+TheRock's `hip-config.cmake`, and the wheels' `include/` on the compiler path for `hipblas/hipblas.h`. WSL gives ROCm
+no `/dev/kfd`, so nothing has been run on the GPU under Linux yet: Linux speed is unmeasured.

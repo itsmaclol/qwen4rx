@@ -4,10 +4,13 @@
 # the WSL disk image). Note: WSL exposes no /dev/kfd, so the engine compiles there but needs native Linux to run.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(dirname "$HERE")"
-D="${QRX_DATA:-$ROOT/toolchain/linux}"
+if [ -n "${QRX_DATA:-}" ]; then   # then run qwen4rx.py with QRX_VENV=$QRX_DATA/rocm QRX_BUILD=$QRX_DATA/build
+  D="$QRX_DATA"; export VENV="${VENV:-$D/rocm}" BUILD_DIR="${BUILD_DIR:-$D/build}"
+else                             # build-linux.sh's defaults, where qwen4rx.py looks
+  D="$ROOT/toolchain"; export VENV="${VENV:-$ROOT/toolchain/rocm-linux}"
+fi
 mkdir -p "$D/tmp" "$D/pip-cache"
 export TMPDIR="$D/tmp" PIP_CACHE_DIR="$D/pip-cache"
-export VENV="${VENV:-$D/rocm}" BUILD_DIR="${BUILD_DIR:-$D/build}"
 echo "== $(uname -sr)"
 echo "== $(. /etc/os-release; echo "$PRETTY_NAME")  python: $(python3 --version 2>&1)  cores: $(nproc)"
 if [ ! -x "$VENV/bin/pip" ]; then

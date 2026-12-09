@@ -14,7 +14,8 @@ OpenAI-compatible server and a chat page in your browser.
 | LM Studio (llama.cpp Vulkan), `--gpu max` | ~35 tok/s | ~35 tok/s |
 | LM Studio (llama.cpp Vulkan), automatic offload | ~13 tok/s | |
 
-These figures come from one RX 9070 XT on Windows 11, with greedy decoding and 600-token answers. Every qwen4rx answer
+These figures come from one RX 9070 XT on Windows 11, with greedy decoding and 600-token answers. The LM Studio figures were read from its console runs
+(`scripts/lms-bench.ps1`), not saved to `results/`. Every qwen4rx answer
 was checked token for token against plain MTP decoding: 12 of 12 were identical. All numbers, sweeps and the things
 that did not help are in [RESULTS.md](RESULTS.md).
 
@@ -43,7 +44,7 @@ powershell -ExecutionPolicy Bypass -File scripts\setup-rocm.ps1    # ROCm for gf
 powershell -ExecutionPolicy Bypass -File scripts\get-msvc.ps1      # fetches portable-msvc.py
 cd toolchain; python portable-msvc.py --vs 2022; cd ..             # you accept Microsoft's Build Tools license here
 
-# 2. Build the engine (~20-40 min)
+# 2. Build the engine (takes a while: ~150 GPU kernel files)
 scripts\build-windows.bat
 powershell -ExecutionPolicy Bypass -File scripts\bundle-runtime.ps1   # ROCm's HIP runtime next to strata.exe
 
@@ -75,7 +76,7 @@ toolchain\rocm\Scripts\python qwen4rx.py serve --name iq2s
 ```python
 from openai import OpenAI
 client = OpenAI(base_url="http://127.0.0.1:8090/v1", api_key="none")
-r = client.chat.completions.create(model="qwen4", messages=[{"role": "user", "content": "Write a quicksort in Rust"}])
+r = client.chat.completions.create(model="strata", messages=[{"role": "user", "content": "Write a quicksort in Rust"}])
 print(r.choices[0].message.content)
 ```
 
@@ -95,7 +96,7 @@ toolchain\rocm\Scripts\python qwen4rx.py bench --save results\mine.json --compar
 | `--ctx 32768` (default) | Context length. |
 | `--port 8090` (default) | Server port. |
 | `--env K=V` | Passes any extra engine switch. |
-| `-- <engine args>` | Passes arguments straight to `strata.exe`, e.g. `-- --ple-io pread`. |
+| `-- <engine args>` | Passes arguments straight to `strata.exe`, e.g. `-- --ple-io direct` (`direct`, `mmap` or `ram`; default here `mmap`). |
 
 ## Linux
 
