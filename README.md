@@ -2,6 +2,10 @@
 
 **Qwen4-35B-A3B at ~180 tok/s on a single AMD Radeon RX 9070 XT.**
 
+![Benchmark: code 231 tok/s, prose 131 tok/s, 168 overall, 12/12 answers identical to plain decoding; LM Studio 35 tok/s](results/qwen4rx-bench.png)
+
+*One run from 2026-12-09 ([raw data](results/bench-2026-12-09-warm.json)). Speed varies from run to run: overall medians have ranged from 168 to 180 tok/s, prose from 131 to 143.*
+
 qwen4rx is a build-and-run kit for one model on one card. It compiles the [Strata](https://github.com/Niko1221/Strata)
 engine (MIT) for the RX 9070 / 9070 XT (`gfx1201`), prepares the model so that every expert stays in the card's 16 GB,
 and serves it with the DFlash2 block drafter turned on. Strata normally leaves DFlash2 off on this card. You get an
