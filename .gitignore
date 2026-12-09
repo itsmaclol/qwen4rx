@@ -1,0 +1,35 @@
+# downloaded / generated: never committed
+toolchain/
+build/
+models/
+work/
+dflash2/
+tmp/
+__pycache__/
+*.pyc
+
+# helpers written for one machine (hard-coded drives, LM Studio folders, process probes)
+sizes.ps1
+scripts/audit*.ps1
+scripts/disks.ps1
+scripts/find*.ps1
+scripts/free.ps1
+scripts/gpumem.ps1
+scripts/mem.ps1
+scripts/probe.ps1
+scripts/waitfor.ps1
+scripts/grep*.py
+scripts/lmstudio-*.ps1
+scripts/lms-log.ps1
+scripts/wsl-rebuild-log.sh
+scripts/df2-stages.ps1
+scripts/df2debug.py
+scripts/df2probe.py
+scripts/fastdec.ps1
+scripts/headsplit.ps1
+scripts/headvariants.ps1
+scripts/results-table.py
+scripts/stages-report.py
+scripts/stall-summary.py
+scripts/summarize.py
+scripts/sweep.py

@@ -1,0 +1,27 @@
+diff --git a/engine/src/core/dflash2.cpp b/engine/src/core/dflash2.cpp
+index 613a61dc8..bc2ba75d2 100644
+--- a/engine/src/core/dflash2.cpp
++++ b/engine/src/core/dflash2.cpp
+@@ -712,8 +712,20 @@ bool Dflash2Drafter::record_block(cudaStream_t cs, std::string& err, bool rope)
+             if (il_on && native_mmvq_il_supported(head_type_, ndraft_, (int) n_dvocab_)) {
+                 native_q8_1_interleave(xq_, xil_, N_, ndraft_, cs);
+                 native_mmvq_il(head_type_, head_w_, xq_, xil_, logits_, N_, (int) n_dvocab_, ndraft_, cs);
+-            } else
+-                native_mmvq(head_type_, head_w_, xq_, logits_, N_, (int) n_dvocab_, ndraft_, cs);
++            } else {
++                // qwen4rx: STRATA_DF2_HEAD_SPLIT=K runs the head as launches of at most K columns (each column's arithmetic is the
++                // same kernel's, so the drafts are unchanged).  On gfx1201 the 7-column launch reads its 143 MiB about 4x slower per
++                // row-column than the verify head's narrow windows.  Default: whole (Strata's behaviour).
++                static const int head_split = [] { const char* e = std::getenv("STRATA_DF2_HEAD_SPLIT"); return e ? std::atoi(e) : 0; }();
++                if (head_split > 0 && head_split < ndraft_) {
++                    for (int c0 = 0; c0 < ndraft_; c0 += head_split) {
++                        const int nc = std::min(head_split, ndraft_ - c0);
++                        native_mmvq(head_type_, head_w_, static_cast<const char*>(static_cast<const void*>(xq_)) + (c0 > 0 ? native_q8_1_bytes(N_, c0) : 0),
++                                    logits_ + (size_t) c0 * n_dvocab_, N_, (int) n_dvocab_, nc, cs);
++                    }
++                } else
++                    native_mmvq(head_type_, head_w_, xq_, logits_, N_, (int) n_dvocab_, ndraft_, cs);
++            }
+         }
+         stamp("native_mmvq");
+         df2_topk(logits_, (int) n_dvocab_, dvocab_, ndraft_, topscratch_, topval_, toptok_, cs);

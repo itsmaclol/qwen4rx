@@ -1,0 +1,134 @@
+[
+ {
+  "kind": "code",
+  "rep": 0,
+  "tokens": 600,
+  "tps": 73.0,
+  "wall_s": 8.45,
+  "draft_n": 62,
+  "draft_accepted": 50,
+  "md5": "9649c812b8e1398a70f5f299f8125ecf",
+  "prompt": "Write a Python function that parses an I"
+ },
+ {
+  "kind": "code",
+  "rep": 0,
+  "tokens": 600,
+  "tps": 70.4,
+  "wall_s": 8.7,
+  "draft_n": 44,
+  "draft_accepted": 34,
+  "md5": "58130f91d89887eaed2aaae438f4ab44",
+  "prompt": "Implement an LRU cache class in C++17 wi"
+ },
+ {
+  "kind": "code",
+  "rep": 0,
+  "tokens": 600,
+  "tps": 68.8,
+  "wall_s": 8.88,
+  "draft_n": 20,
+  "draft_accepted": 10,
+  "md5": "8fe33a699c9185b267c4c7ea548b6d52",
+  "prompt": "Write a Rust function that merges k sort"
+ },
+ {
+  "kind": "prose",
+  "rep": 0,
+  "tokens": 404,
+  "tps": 68.7,
+  "wall_s": 6.01,
+  "draft_n": 0,
+  "draft_accepted": 0,
+  "md5": "c4d4ae71bd960dacaabb6f7c8e0b06b8",
+  "prompt": "Explain to a curious teenager how a refr"
+ },
+ {
+  "kind": "prose",
+  "rep": 0,
+  "tokens": 514,
+  "tps": 70.2,
+  "wall_s": 7.47,
+  "draft_n": 10,
+  "draft_accepted": 5,
+  "md5": "c8870317d4ffc3ea43fb81e2aca771ad",
+  "prompt": "Write a short story (about 400 words) ab"
+ },
+ {
+  "kind": "prose",
+  "rep": 0,
+  "tokens": 388,
+  "tps": 67.7,
+  "wall_s": 5.87,
+  "draft_n": 2,
+  "draft_accepted": 1,
+  "md5": "3e4095a79c13263ecfdbaf2fdd9401fc",
+  "prompt": "Summarize the main causes and consequenc"
+ },
+ {
+  "kind": "code",
+  "rep": 1,
+  "tokens": 600,
+  "tps": 87.8,
+  "wall_s": 7.02,
+  "draft_n": 61,
+  "draft_accepted": 50,
+  "md5": "9649c812b8e1398a70f5f299f8125ecf",
+  "prompt": "Write a Python function that parses an I"
+ },
+ {
+  "kind": "code",
+  "rep": 1,
+  "tokens": 600,
+  "tps": 85.6,
+  "wall_s": 7.19,
+  "draft_n": 44,
+  "draft_accepted": 34,
+  "md5": "58130f91d89887eaed2aaae438f4ab44",
+  "prompt": "Implement an LRU cache class in C++17 wi"
+ },
+ {
+  "kind": "code",
+  "rep": 1,
+  "tokens": 600,
+  "tps": 82.6,
+  "wall_s": 7.41,
+  "draft_n": 20,
+  "draft_accepted": 10,
+  "md5": "8fe33a699c9185b267c4c7ea548b6d52",
+  "prompt": "Write a Rust function that merges k sort"
+ },
+ {
+  "kind": "prose",
+  "rep": 1,
+  "tokens": 404,
+  "tps": 80.2,
+  "wall_s": 5.17,
+  "draft_n": 0,
+  "draft_accepted": 0,
+  "md5": "c4d4ae71bd960dacaabb6f7c8e0b06b8",
+  "prompt": "Explain to a curious teenager how a refr"
+ },
+ {
+  "kind": "prose",
+  "rep": 1,
+  "tokens": 514,
+  "tps": 81.2,
+  "wall_s": 6.48,
+  "draft_n": 10,
+  "draft_accepted": 5,
+  "md5": "c8870317d4ffc3ea43fb81e2aca771ad",
+  "prompt": "Write a short story (about 400 words) ab"
+ },
+ {
+  "kind": "prose",
+  "rep": 1,
+  "tokens": 388,
+  "tps": 80.8,
+  "wall_s": 4.94,
+  "draft_n": 2,
+  "draft_accepted": 1,
+  "md5": "3e4095a79c13263ecfdbaf2fdd9401fc",
+  "prompt": "Summarize the main causes and consequenc"
+ }
+]

@@ -1,0 +1,78 @@
+[
+ {
+  "case": "4K",
+  "prompt_n": 3377,
+  "prompt_tps": 552.6,
+  "decode_tps": 114.7,
+  "wall_s": 6.68,
+  "engine_s": 6.66,
+  "stall": false,
+  "sane": true,
+  "answer": "A lighthouse is a tall tower situated along a coastline or near hazardous waters that emits powerful, rotating beams of "
+ },
+ {
+  "case": "16K",
+  "prompt_n": 13350,
+  "prompt_tps": 560.8,
+  "decode_tps": 133.6,
+  "wall_s": 24.31,
+  "engine_s": 24.3,
+  "stall": false,
+  "sane": true,
+  "answer": "A lighthouse is a tower equipped with a powerful, rotating light system designed to project beams over a long distance a"
+ },
+ {
+  "case": "4K",
+  "prompt_n": 3376,
+  "prompt_tps": 562.6,
+  "decode_tps": 145.4,
+  "wall_s": 6.45,
+  "engine_s": 6.45,
+  "stall": false,
+  "sane": true,
+  "answer": "A lighthouse is a tower equipped with a powerful, rotating light system designed to project a beam over a long distance "
+ },
+ {
+  "case": "16K",
+  "prompt_n": 13381,
+  "prompt_tps": 550.0,
+  "decode_tps": 118.0,
+  "wall_s": 24.91,
+  "engine_s": 24.9,
+  "stall": false,
+  "sane": true,
+  "answer": "A lighthouse is a tower equipped with a powerful, rotating light system designed to project a beam far out to sea. Its p"
+ },
+ {
+  "case": "turn1",
+  "prompt_n": 37,
+  "decode_tps": 165.8,
+  "wall_s": 1.93,
+  "engine_s": 1.92,
+  "stall": false
+ },
+ {
+  "case": "turn2",
+  "prompt_n": 17,
+  "decode_tps": 159.2,
+  "wall_s": 1.95,
+  "engine_s": 1.95,
+  "stall": false
+ },
+ {
+  "case": "turn3",
+  "prompt_n": 20,
+  "decode_tps": 163.8,
+  "wall_s": 1.9,
+  "engine_s": 1.9,
+  "stall": false
+ },
+ {
+  "case": "turn4",
+  "prompt_n": 17,
+  "decode_tps": 169.4,
+  "wall_s": 1.32,
+  "engine_s": 1.32,
+  "stall": false
+ }
+]
